@@ -495,6 +495,7 @@
     fit(); paintSum(); Coins.set(pile(), 'rain');
     connect(); flush();
     if (!iOS && 'DeviceMotionEvent' in window && matchMedia('(pointer: coarse)').matches) tilt();
+    if (iOS && S.tilt) addEventListener('click', () => tilt(), { once: true }); // iPhone pide permiso en cada arranque
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     if (!standalone && !S.tip && matchMedia('(pointer: coarse)').matches) { S.tip = true; save(); setTimeout(() => isle({ text: 'Ponla en tu inicio', action: 'Instalar', run: install }), 3500); }
   }

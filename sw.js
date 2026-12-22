@@ -1,5 +1,5 @@
 /* Red primero (3 s) y, si no hay, la copia guardada. Subir el número al cambiar archivos. */
-const CACHE = 'hucha-v1';
+const CACHE = 'hucha-v2';
 const FILES = ['./', 'app.css', 'app.js', 'coins.js', 'config.js', 'inter.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png'];
 
 self.addEventListener('install', e => {
