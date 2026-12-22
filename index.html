@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Hucha</title>
+<meta name="description" content="Una hucha para dos.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17050b">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hucha">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M4 7.5h13M17 13l3.5 3.5L17 20M20 16.500H7"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M8.500 5.500H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8.500L3 12zM11.500 9.500l5 5M16.500 9.500l-5 5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 6.500h15M9.500 6.500V4.500h5v2M6.500 6.500l.8 13h9.400l.8-13M10.300 10.500v5.500M13.700 10.500v5.500"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M8 7l4-3.500L16 7M7.500 10.500H6a1.500 1.500 0 0 0-1.500 1.500v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 4l16 16M7 9.300A4.500 4.500 0 0 0 7.500 18H17M10 6.300A5.500 5.500 0 0 1 17.300 10 4 4 0 0 1 20 16.200"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 8.500v7M8.500 12h7"/></symbol>
+</svg>
+
+<main id="stage">
+  <div class="velvet" aria-hidden="true"><i class="beam"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i></div>
+
+  <section id="sum" hidden>
+    <h1 id="total" aria-live="polite"></h1>
+    <p id="split"></p>
+  </section>
+
+  <canvas id="pile" aria-hidden="true"></canvas>
+
+  <div id="slot" role="status"><div id="isle"></div></div>
+
+  <nav id="dock" hidden>
+    <button class="round" id="b-list" aria-label="Movimientos"><svg><use href="#i-list"/></svg></button>
+    <button id="b-add" aria-label="Meter o sacar dinero"><canvas></canvas></button>
+    <button class="round" id="b-more" aria-label="Opciones"><svg><use href="#i-more"/></svg></button>
+  </nav>
+
+  <section id="intro" hidden></section>
+</main>
+
+<div id="veil"></div>
+
+<div class="sheet" id="s-add" role="dialog" aria-modal="true" aria-label="Meter o sacar">
+  <div class="grab"></div>
+  <div class="seg" id="mode"><button data-m="1" class="on">Meter</button><button data-m="-1">Sacar</button><i></i></div>
+  <button id="face" aria-label="Cambiar de persona"><canvas></canvas></button>
+  <div class="line">
+    <button class="pill" id="who"><span></span><svg><use href="#i-swap"/></svg></button>
+    <input class="pill" id="note" maxlength="40" placeholder="Nota" autocomplete="off" enterkeyhint="done">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="keys" id="keys"></div>
+  <button class="cta" id="ok"></button>
+</div>
+
+<div class="sheet tall" id="s-list" role="dialog" aria-modal="true" aria-label="Movimientos">
+  <div class="grab"></div>
+  <div class="scroll" id="list"></div>
+</div>
+
+<div class="sheet" id="s-more" role="dialog" aria-modal="true" aria-label="Opciones">
+  <div class="grab"></div>
+  <div class="scroll" id="more"></div>
+</div>
+
+<div id="card" role="dialog" aria-modal="true" aria-label="Movimiento"></div>
+
+<script src="config.js"></script>
+<script src="coins.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

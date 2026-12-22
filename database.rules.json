@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "h": {
+      "$c": {
+        ".read": "$c.matches(/^[A-HJ-NP-Z2-9]{12}$/)",
+        "p": {
+          "$w": {
+            ".validate": "$w === 'a' || $w === 'b'",
+            "n": {
+              ".write": "$c.matches(/^[A-HJ-NP-Z2-9]{12}$/) && newData.exists()",
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+            },
+            "$x": { ".validate": "$x === 'n'" }
+          }
+        },
+        "m": {
+          "$id": {
+            ".write": "$id.matches(/^[a-z0-9]{8,20}$/) && root.child('h/' + $c + '/p/a').exists()",
+            ".validate": "newData.hasChildren(['w', 'c', 't'])",
+            "w": { ".validate": "newData.val() === 'a' || newData.val() === 'b'" },
+            "c": { ".validate": "newData.isNumber() && newData.val() !== 0 && newData.val() >= -9999999 && newData.val() <= 9999999" },
+            "t": { ".validate": "newData.isNumber() && newData.val() > 1700000000000 && newData.val() < now + 172800000" },
+            "n": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "$x": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
